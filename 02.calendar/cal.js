@@ -45,13 +45,10 @@ process.stdout.write("   ".repeat(firstDay.getDay()));
 
 const lastDay = new Date(year, month, 0);
 
-const totalDays = lastDay.getDate();
-const startWeekday = firstDay.getDay();
-
-for (let i = 1; i <= totalDays; i++) {
+for (let i = 1; i <= lastDay.getDate(); i++) {
   process.stdout.write(String(i).padStart(2));
 
-  if ((startWeekday + i) % 7 === 0 || i === totalDays) {
+  if ((firstDay.getDay() + i) % 7 === 0 || i === lastDay.getDate()) {
     process.stdout.write("\n");
   } else {
     process.stdout.write(" ");
