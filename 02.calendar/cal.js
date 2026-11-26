@@ -10,22 +10,27 @@ for (let i = 0; i < args.length; i += 2) {
   const option = args[i];
   const parsedValue = Number(args[i + 1]);
 
-  if (
-    option === "-m" &&
-    Number.isInteger(parsedValue) &&
-    parsedValue >= 1 &&
-    parsedValue <= 12
-  ) {
-    month = parsedValue;
-  } else if (
-    option === "-y" &&
-    Number.isInteger(parsedValue) &&
-    parsedValue >= 1
-  ) {
-    year = parsedValue;
-  } else {
+  if (!Number.isInteger(parsedValue)) {
     throw new Error("入力された値は無効です");
   }
+
+  if (parsedValue < 1) {
+    throw new Error("入力された値は無効です");
+  }
+
+  if (option === "-m" && parsedValue > 12) {
+    throw new Error("入力された値は無効です");
+  }
+
+  if (option === "-m") {
+    month = parsedValue;
+    continue
+  } else if (option === "-y") {
+    year = parsedValue;
+    continue
+  }
+
+  throw new Error("入力された値は無効です");
 }
 
 // ヘッダーをカレンダー幅（20文字）の中央に配置
