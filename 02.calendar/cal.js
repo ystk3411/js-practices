@@ -24,10 +24,10 @@ for (let i = 0; i < args.length; i += 2) {
 
   if (option === "-m") {
     month = parsedValue;
-    continue
+    continue;
   } else if (option === "-y") {
     year = parsedValue;
-    continue
+    continue;
   }
 
   throw new Error("入力された値は無効です");
@@ -47,8 +47,10 @@ const lastDay = new Date(year, month, 0);
 
 for (let i = 1; i <= lastDay.getDate(); i++) {
   process.stdout.write(String(i).padStart(2));
+  const isSaturday = (firstDay.getDay() + i) % 7 === 0;
+  const isLastDay = i === lastDay.getDate();
 
-  if ((firstDay.getDay() + i) % 7 === 0 || i === lastDay.getDate()) {
+  if (isSaturday || isLastDay) {
     process.stdout.write("\n");
   } else {
     process.stdout.write(" ");
