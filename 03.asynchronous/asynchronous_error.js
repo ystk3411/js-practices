@@ -3,10 +3,10 @@ import sqlite3 from "sqlite3";
 const db = new sqlite3.Database(":memory:");
 
 async function main() {
-    await createTable();
-    await insertData();
-    await selectData();
-    await dropTable();
+  await createTable();
+  await insertData();
+  await selectData();
+  await dropTable();
 }
 
 async function createTable() {
@@ -37,12 +37,12 @@ async function insertData() {
 async function selectData() {
   const sql = "SELECT * FROM book";
   await allPromise(sql)
-  .then((data) => {
-    console.log("取得データ：", data);
-  })
-  .catch((err) => {
-    console.log("データの取得に失敗しました", err);
-  });
+    .then((data) => {
+      console.log("取得データ：", data);
+    })
+    .catch((err) => {
+      console.log("データの取得に失敗しました", err);
+    });
 }
 
 async function dropTable() {
