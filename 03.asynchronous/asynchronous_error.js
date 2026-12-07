@@ -1,6 +1,4 @@
-import sqlite3 from "sqlite3";
-
-const db = new sqlite3.Database(":memory:");
+import {runPromise, allPromise} from "./promise.js";
 
 async function main() {
   await createTable();
@@ -25,24 +23,22 @@ async function createTable() {
 
 async function insertData() {
   const sql = "INSERT INTO books (name) VALUES (?)";
-  await runPromise(sql, ["非同期処理の課題"])
-    .then((data) => {
-      console.log("データを追加しました", data);
-    })
-    .catch((err) => {
-      console.log("データの追加に失敗しました", err);
-    });
+  try {
+    const result = await runPromise(sql, ["非同期処理の課題"]);
+    console.log("データを追加しました ID:", result.lastID);
+  } catch(e) {
+    console.error("データの追加に失敗しました", e);
+  }
 }
 
 async function selectData() {
   const sql = "SELECT * FROM book";
-  await allPromise(sql)
-    .then((data) => {
-      console.log("取得データ：", data);
-    })
-    .catch((err) => {
-      console.log("データの取得に失敗しました", err);
-    });
+  try {
+    const result = await allPromise(sql);
+    console.log("取得データ ID:", result);
+  } catch(e) {
+    console.error("データの取得に失敗しました", e);
+  }
 }
 
 async function dropTable() {
@@ -54,24 +50,6 @@ async function dropTable() {
     .catch((err) => {
       console.log("booksテーブルの削除に失敗しました", err);
     });
-}
-
-async function runPromise(sql, params = []) {
-  return new Promise((resolve, reject) => {
-    db.run(sql, params, function (err) {
-      if (err) reject(err);
-      else resolve(this);
-    });
-  });
-}
-
-async function allPromise(sql) {
-  return new Promise((resolve, reject) => {
-    db.all(sql, (err, rows) => {
-      if (err) reject(err);
-      else resolve(rows);
-    });
-  });
 }
 
 main();
