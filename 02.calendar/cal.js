@@ -22,15 +22,15 @@ for (let i = 0; i < args.length; i += 2) {
     throw new Error("入力された値は無効です");
   }
 
-  if (option === "-m") {
-    month = parsedValue;
-    continue;
-  } else if (option === "-y") {
-    year = parsedValue;
-    continue;
+  if (option !== "-m" && option !== "-y") {
+    throw new Error("入力された値は無効です");
   }
 
-  throw new Error("入力された値は無効です");
+  if (option === "-m") {
+    month = parsedValue;
+  } else if (option === "-y") {
+    year = parsedValue;
+  }
 }
 
 // ヘッダーをカレンダー幅（20文字）の中央に配置
