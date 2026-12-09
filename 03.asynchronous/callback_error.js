@@ -7,6 +7,7 @@ const SQL_CREATE_TABLE = `CREATE TABLE IF NOT EXISTS books (
                           title TEXT NOT NULL UNIQUE)`;
 const SQL_INSERT_ERROR = "INSERT INTO books (name) VALUES (?)";
 const SQL_SELECT_ERROR = "SELECT * FROM book";
+const SQL_DROP_TABLE = "DROP TABLE IF EXISTS books";
 
 function callback_error() {
   db.run(SQL_CREATE_TABLE, function () {
@@ -21,6 +22,10 @@ function callback_error() {
         if (err) {
           console.error(err.message);
         }
+
+        db.run(SQL_DROP_TABLE, function () {
+          console.log("テーブル削除成功");
+        });
       });
     });
   });

@@ -7,6 +7,7 @@ const SQL_CREATE_TABLE = `CREATE TABLE IF NOT EXISTS books (
                           title TEXT NOT NULL UNIQUE)`;
 const SQL_INSERT = "INSERT INTO books (title) VALUES (?)";
 const SQL_SELECT = "SELECT * FROM books";
+const SQL_DROP_TABLE = "DROP TABLE IF EXISTS books";
 
 function callback() {
   db.run(SQL_CREATE_TABLE, function () {
@@ -17,6 +18,10 @@ function callback() {
 
       db.all(SQL_SELECT, function (err, rows) {
         console.log("レコードを取得 データ:", rows);
+
+        db.run(SQL_DROP_TABLE, function () {
+          console.log("テーブル削除成功");
+        });
       });
     });
   });
