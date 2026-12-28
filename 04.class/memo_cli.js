@@ -6,9 +6,9 @@ export class MemoCLI {
   async inputMemo() {
     const rl = readline.createInterface({ input, output });
     const lines = [];
-  
+
     console.log("メモを入力してください");
-  
+
     try {
       for await (const line of rl) {
         if (line === "") {
@@ -16,8 +16,8 @@ export class MemoCLI {
         }
         lines.push(line);
       }
-      
-      return lines.join('\n');
+
+      return lines.join("\n");
     } finally {
       rl.close();
     }
@@ -31,9 +31,9 @@ export class MemoCLI {
       choices: memos.map((memo) => ({
         name: String(memo.id),
         message: memo.getFirstLine(memo.content),
-      }))
+      })),
     });
     const selected = memos.find((memo) => String(memo.id) === response.memo);
-    return selected
+    return selected;
   }
 }

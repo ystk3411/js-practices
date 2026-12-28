@@ -10,8 +10,7 @@ export class MemoRepository {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         content TEXT NOT NULL)`;
     await this.runPromise(sql)
-      .then(() => {
-      })
+      .then(() => {})
       .catch((err) => {
         console.log("memosテーブルの作成に失敗しました", err);
       });
@@ -26,7 +25,7 @@ export class MemoRepository {
       .catch((err) => {
         console.log("データの取得に失敗しました", err);
       });
-    
+
     return memos;
   }
 
@@ -44,12 +43,12 @@ export class MemoRepository {
   async deleteData(memo) {
     const sql = "DELETE FROM memos WHERE id = ?";
     await this.runPromise(sql, [memo.id])
-    .then(() => {
-      console.log("メモを削除しました")
-    })
-    .catch((err) => {
-      console.log("メモの削除に失敗しました", err);
-    });
+      .then(() => {
+        console.log("メモを削除しました");
+      })
+      .catch((err) => {
+        console.log("メモの削除に失敗しました", err);
+      });
   }
 
   async readData(memos) {
@@ -66,7 +65,7 @@ export class MemoRepository {
       });
     });
   }
-  
+
   async allPromise(sql) {
     return new Promise((resolve, reject) => {
       this.db.all(sql, (err, rows) => {
