@@ -1,11 +1,11 @@
 import { runPromise, allPromise } from "./promise.js";
 
-const SQL_CREATE_TABLE = `CREATE TABLE IF NOT EXISTS books (
+const SQL_CREATE_TABLE = `CREATE TABLE books (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL UNIQUE)`;
 const SQL_INSERT_ERROR = "INSERT INTO books (name) VALUES (?)";
 const SQL_SELECT_ERROR = "SELECT * FROM book";
-const SQL_DROP_TABLE = "DROP TABLE IF EXISTS books";
+const SQL_DROP_TABLE = "DROP TABLE books";
 
 async function main() {
   await runPromise(SQL_CREATE_TABLE);

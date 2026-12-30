@@ -1,11 +1,11 @@
 import sqlite3 from "sqlite3";
 
-const SQL_CREATE_TABLE = `CREATE TABLE IF NOT EXISTS books (
+const SQL_CREATE_TABLE = `CREATE TABLE books (
                           id INTEGER PRIMARY KEY AUTOINCREMENT,
                           title TEXT NOT NULL UNIQUE)`;
 const SQL_INSERT_ERROR = "INSERT INTO books (name) VALUES (?)";
 const SQL_SELECT_ERROR = "SELECT * FROM book";
-const SQL_DROP_TABLE = "DROP TABLE IF EXISTS books";
+const SQL_DROP_TABLE = "DROP TABLE books";
 const db = new sqlite3.Database(":memory:");
 
 function callback_error() {
